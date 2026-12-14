@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracenote</title>
+<meta name="description" content="Tracenote is a research project that checks AI-written clinical notes against the conversation they came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One visual world, light only. A proofreader's desk: paper sheets, speech bubbles, a yellow marker,
+     and one violet line that ties a statement in the note to the words it came from. Left-aligned throughout. */
+  color-scheme:light;
+  --sky:#eceffe; --paper:#ffffff; --ink:#1c1a4f; --ink-2:#565780; --marker:#ffd84a; --trace:#5a48f5;
+  --coral:#f25c45; --coral-soft:#ffe6e1; --mint:#12936a; --mint-soft:#dbf5ea; --amber:#b96a00; --amber-soft:#ffecc7; --lilac:#dfe2ff;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Atkinson Hyperlegible",Verdana,sans-serif; --hand:"Caveat","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:22px;padding-right:22px}
+a{color:var(--trace);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--trace);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-0.02em}
+h1{font-weight:800;font-size:clamp(36px,5.6vw,66px);line-height:1.02}
+h2{font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.08}
+h3{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-0.01em}
+p{margin:0}
+mark{background:var(--marker);color:var(--ink);padding:1px 5px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:20px;color:var(--ink-2);max-width:56ch}
+.hand{font-family:var(--hand);font-size:25px;line-height:1.1;color:var(--coral)}
+.band{padding-top:76px;padding-bottom:76px;scroll-margin-top:60px}
+.band.white{background:var(--paper)}
+.band.ink{background:var(--ink);color:#fff}
+.band.ink .lede{color:#c9cbf5}
+.band.yellow{background:var(--marker)}
+.stack{display:grid;gap:14px}
+.head{display:grid;gap:14px;margin-bottom:34px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--sky);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-0.03em;color:var(--ink);text-decoration:none}
+.logo span{background:var(--marker);padding:0 6px;border-radius:6px;margin-left:1px}
+.top nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+.top nav a{color:var(--ink);text-decoration:none;font-size:16px}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.top nav a.btn{color:#fff;text-decoration:none}
+.btn{font-family:var(--display);font-weight:700;font-size:17px;display:inline-block;text-decoration:none;cursor:pointer;color:#fff;background:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:11px 22px;box-shadow:4px 4px 0 var(--trace);transition:transform .12s, box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--trace)}
+.btn.small{font-size:15px;padding:7px 16px;box-shadow:3px 3px 0 var(--trace)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--paper);transform:none}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:84px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero .copy{display:grid;gap:22px}
+.badge{display:inline-flex;gap:9px;align-items:center;width:fit-content;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:15px}
+.badge b{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.art{position:relative;display:grid;gap:26px}
+.sheet{background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:20px 22px}
+.art .sheet{transform:rotate(-1.6deg);max-width:340px}
+.tab{font-family:var(--display);font-weight:700;font-size:14px;display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+.tab.light{background:var(--lilac);color:var(--ink)}
+.sec-name{font-size:14px;color:var(--ink-2);margin-top:10px}
+.sec-text{font-size:17px;line-height:1.5}
+.art .talk{justify-self:end;max-width:360px;display:grid;gap:10px}
+.bubble{border-radius:18px;padding:10px 15px;font-size:16px;line-height:1.45;max-width:92%}
+.bubble.clinician{background:var(--lilac);border-bottom-left-radius:5px;justify-self:start}
+.bubble.patient,.bubble.other{background:var(--paper);border:2px solid var(--lilac);border-bottom-right-radius:5px;justify-self:end}
+.bubble small{display:block;font-size:13px;color:var(--ink-2)}
+.bubble.hit{outline:3px solid var(--trace);outline-offset:2px}
+.art .hand{position:absolute;left:0;bottom:34px;transform:rotate(-4deg);max-width:150px;text-align:left}
+svg.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+svg.trace path{fill:none;stroke:var(--trace);stroke-width:3.5;stroke-linecap:round}
+svg.trace circle{fill:var(--trace)}
+svg.trace.draw path{transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.2,1)}
+
+/* problem: proofreader's marks */
+.slips{display:grid;gap:16px}
+.slip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 190px;gap:10px 22px;align-items:center;background:var(--sky);border-radius:16px;padding:16px 20px}
+.slip .q{font-size:13.5px;color:var(--ink-2);display:block}
+.slip s{text-decoration-color:var(--coral);text-decoration-thickness:3px}
+.slip .wrong{background:var(--coral-soft);border-radius:5px;padding:1px 5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 40px;margin-top:40px}
+.facts p{font-size:16.5px}
+.facts .src{display:block;margin-top:6px;font-size:14.5px}
+
+/* method */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;border-top:4px solid var(--trace);padding-top:16px}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:22px;width:40px;height:40px;border-radius:50%;background:var(--marker);display:grid;place-items:center}
+.steps p{color:var(--ink-2);font-size:16.5px}
+.promises{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.promise{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-size:16px}
+.promise b{font-family:var(--display)}
+
+/* demo */
+.note-bar{background:var(--amber-soft);color:#5a3400;border-radius:14px;padding:12px 18px;font-size:16px;margin-bottom:18px}
+.note-bar.ok{background:var(--mint-soft);color:#0a4f39}
+.picker{display:grid;gap:14px;margin-bottom:18px}
+.picker .row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.picker .lbl{font-family:var(--display);font-weight:700;font-size:16px;min-width:90px}
+.chip{font-family:var(--body);font-size:15.5px;cursor:pointer;color:#fff;background:transparent;border:2px solid #6e6cb0;border-radius:999px;padding:6px 15px}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed="true"]{background:var(--marker);border-color:var(--marker);color:var(--ink);font-weight:700}
+.bench{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.panel{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.panel.flags{background:transparent;padding:0}
+.flag{font-family:var(--body);font-size:16px;text-align:left;width:100%;cursor:pointer;display:grid;gap:8px;color:var(--ink);background:var(--paper);border:3px solid transparent;border-radius:16px;padding:14px 16px;line-height:1.4}
+.flag[aria-pressed="true"]{border-color:var(--marker);box-shadow:5px 5px 0 var(--trace)}
+.flag .kind{font-size:14px;color:var(--ink-2)}
+.pill{display:inline-block;font-family:var(--display);font-weight:700;font-size:13.5px;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.p-Critical{background:var(--coral);color:#fff} .p-High{background:var(--amber-soft);color:#6a3c00}
+.p-Moderate{background:var(--lilac);color:var(--ink)} .p-Low{background:#eceef3;color:var(--ink-2)}
+.p-ok{background:var(--mint-soft);color:#0a4f39} .p-wait{background:#eceef3;color:var(--ink-2)}
+.turns{display:grid;gap:10px;max-height:440px;overflow:auto;padding:4px 6px 4px 4px}
+.fine{font-size:14.5px;color:var(--ink-2)}
+.band.ink .fine.onink{color:#c9cbf5}
+.decide{display:flex;gap:8px;flex-wrap:wrap}
+.decide button{font-family:var(--display);font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;padding:7px 15px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.decide button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.editbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:2px dashed var(--lilac);padding-top:12px}
+.editbar button{font-family:var(--display);font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;padding:7px 15px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.editbar button.go{background:var(--trace);border-color:var(--trace);color:#fff}
+.editbar button:disabled{opacity:.55;cursor:wait}
+.editor{display:grid;gap:10px}
+.editor label{font-size:14px;color:var(--ink-2)}
+.editor textarea{font-size:16px;line-height:1.45;border-radius:10px;padding:8px 10px;resize:vertical}
+.edited-tag{background:var(--trace);color:#fff}
+.empty{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;font-size:16px}
+.key{margin-top:18px;background:#2a2866;border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+.key h3{color:#fff}
+.key ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.key li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:6px 18px;align-items:center;background:var(--paper);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15.5px}
+
+/* checks */
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.checks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--paper);border-radius:16px;padding:16px 18px}
+.checks .mk{grid-row:1 / span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;background:#eceef3;color:var(--ink-2)}
+.checks li.on .mk{background:var(--mint);color:#fff}
+.checks .ex{color:var(--ink-2);font-size:15.5px}
+.checks .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+/* status */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.col{border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.col.done{background:var(--mint-soft)} .col.doing{background:var(--amber-soft)} .col.next{background:var(--lilac)}
+.col p{font-size:16.5px}
+
+/* about + take part */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+form{display:grid;gap:14px}
+.field{display:grid;gap:5px}
+.field label{font-family:var(--display);font-weight:700;font-size:15.5px}
+input,select,textarea{font-family:var(--body);font-size:16.5px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:10px 13px;width:100%}
+footer{background:var(--ink);color:#c9cbf5;padding:34px 0 50px;font-size:15.5px}
+footer .wrap{display:grid;gap:8px}
+footer b{font-family:var(--display);font-size:22px;color:#fff}
+
+@media (max-width:900px){
+  .hero,.duo{grid-template-columns:minmax(0,1fr)}
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .slip{grid-template-columns:minmax(0,1fr)}
+  .key li{grid-template-columns:minmax(0,1fr)}
+  .band{padding-top:54px;padding-bottom:54px}
+  .art .hand{position:static;transform:none;text-align:left;max-width:none}
+  #benchtrace{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  svg.trace.draw path{transition:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Trace<span>note</span></a>
+  <nav aria-label="Sections">
+    <a href="#problem">The problem</a><a href="#method">How it works</a><a href="#checks">What it checks</a><a href="#about">About</a>
+    <a class="btn small" href="#demo">Try it</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="copy">
+    <span class="badge"><b aria-hidden="true"></b><span id="statusline">Research prototype</span></span>
+    <h1>The note says <mark>128 over 82</mark>. The patient heard <mark>148 over 92</mark>.</h1>
+    <p class="lede">AI tools now draft the medical note while the visit happens. Tracenote reads the draft against the conversation it came from and shows the clinician exactly where the two disagree.</p>
+    <div class="cta"><a class="btn" href="#demo">Try the prototype</a><a class="btn ghost" href="#method">See how it works</a></div>
+    <p class="fine">A research project on invented patient visits. Not a medical device, and not used in patient care.</p>
+  </div>
+  <div class="art" id="heroart" aria-label="A draft note and the conversation it came from, with the mismatched blood pressure linked by a line">
+    <div class="sheet"><span class="tab">AI draft note</span><div id="heronote"></div></div>
+    <div class="talk" id="herotalk"></div>
+    <p class="hand">Tracenote draws the line between them</p>
+    <svg class="trace" id="herotrace" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
+  </div>
+</div>
+
+<section class="band white" id="problem"><div class="wrap">
+  <div class="head"><h2>A wrong note can read perfectly well</h2>
+  <p class="lede">An AI draft is fluent whether or not it is right. These three slips are planted in our test notes. Each one looks fine until you put it next to what was said.</p></div>
+  <div class="slips">
+    <div class="slip"><p><span class="q">In the visit</span>"Penicillin. I get a rash."</p><p><span class="q">In the draft note</span><s>Penicillin (rash)</s> <span class="wrong">No known drug allergies</span></p><p class="hand">an allergy, gone</p></div>
+    <div class="slip"><p><span class="q">In the visit</span>"Increase the lisinopril from 10 mg to 20 mg once daily."</p><p><span class="q">In the draft note</span>Increase lisinopril to <s>20 mg</s> <span class="wrong">40 mg</span> once daily</p><p class="hand">the dose, doubled</p></div>
+    <div class="slip"><p><span class="q">In the visit</span>"Any numbness in your feet?" "No."</p><p><span class="q">In the draft note</span><s>Denies</s> <span class="wrong">Reports</span> numbness in the feet</p><p class="hand">the meaning, flipped</p></div>
+  </div>
+  <div class="facts">
+    <p>When physicians at UC Davis Health reviewed 356 AI-drafted visit notes, 18 percent had an omission and 11.5 percent had invented content. Most notes were fine. A few carried a risk of serious harm. <span class="src"><a href="https://medinform.jmir.org/2026/1/e86474">Taylor and colleagues, JMIR Medical Informatics, 2026</a></span></p>
+    <p>An audit of three commercial AI scribes on the same consultations found a verified failure in about one note in three, most often in allergy and medication details. <span class="src"><a href="https://arxiv.org/pdf/2608.31017">Fox and colleagues, 2026</a>, a preprint not yet peer reviewed</span></p>
+    <p>In June 2026 the Joint Commission launched a voluntary certification for the responsible use of AI in healthcare. It asks how an organization governs and monitors AI. It does not test individual AI products. <span class="src"><a href="https://www.globenewswire.com/news-release/2026/06/01/3304442/0/en/joint-commission-releases-first-of-its-kind-exclusively-designed-for-healthcare-organizations-voluntary-responsible-use-of-ai-in-healthcare-certification.html">Joint Commission announcement</a></span></p>
+  </div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <div class="head"><h2>Four steps, then a person decides</h2>
+  <p class="lede">Tracenote does not write notes and never edits one. It works on a draft from any note-writing tool.</p></div>
+  <ol class="steps">
+    <li><h3>Pull out the claims</h3><p>It lists what the note asserts: medications, doses, allergies, diagnoses, measurements, and symptoms the patient denied.</p></li>
+    <li><h3>Find the source</h3><p>It links each claim to the exact line of the conversation, or the field of the patient record, that it should match.</p></li>
+    <li><h3>Flag what differs</h3><p>A mismatch becomes a flag: something contradicted, left out, unsupported, or changed. Safety-critical checks are fixed rules, so they give the same answer every time.</p></li>
+    <li><h3>Show the clinician</h3><p>The most serious flags come first, each with its evidence beside it. The clinician confirms or dismisses, and stays responsible for the final note.</p></li>
+  </ol>
+  <div class="promises">
+    <span class="promise"><b>Works with any note tool.</b> It only needs the draft as text.</span>
+    <span class="promise"><b>No flag without evidence.</b> You see the words it came from.</span>
+    <span class="promise"><b>Says what it skipped.</b> No flag never means verified.</span>
+  </div>
+</div></section>
+
+<section class="band ink" id="demo"><div class="wrap">
+  <div class="head"><h2>Try it on a test visit</h2>
+  <p class="lede">Pick a visit, click a flag, and follow the line from the note to the words it came from. Then change the note yourself and check it again. The patients are invented; the checks are the real prototype.</p></div>
+  <p class="note-bar" id="unchecked"></p>
+  <div class="picker">
+    <div class="row"><span class="lbl" id="l-enc">Visit</span><div class="row" id="encs" role="group" aria-labelledby="l-enc"></div></div>
+    <div class="row"><span class="lbl" id="l-ver">Draft note</span><div class="row" id="vers" role="group" aria-labelledby="l-ver"></div></div>
+  </div>
+  <div class="bench" id="bench">
+    <div class="panel flags"><h3 id="flagtitle" style="color:#fff">Flags</h3><div id="flags" class="stack"></div></div>
+    <div class="panel"><span class="tab" style="width:fit-content;margin:0" id="notetab">AI draft note</span><div id="note"></div><div class="editbar" id="editbar"></div><p class="fine" id="editmsg" role="status"></p></div>
+    <div class="panel"><span class="tab light" style="width:fit-content;margin:0" id="evtab">The conversation</span><div id="evidence"></div>
+      <div id="decidebox" class="stack" style="gap:8px"><h3 style="font-size:17px">Is this a real error?</h3><div class="decide" id="decide"></div><p class="fine" id="tally"></p></div></div>
+    <svg class="trace" id="benchtrace" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
+  </div>
+  <div class="key" id="planted"></div>
+  <p class="fine onink" style="margin-top:16px" id="buildline"></p>
+  <p class="fine onink" id="fullapp" style="display:none"></p>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
+  <div class="head"><h2>Ten kinds of error it is built to catch</h2>
+  <p class="lede">The list comes from published research on mistakes in AI-written notes. A green tick means that check is running in the prototype today.</p></div>
+  <ul class="checks" id="taxonomy"></ul>
+</div></section>
+
+<section class="band white" id="status"><div class="wrap">
+  <div class="head"><h2>Where the project is</h2></div>
+  <div class="cols">
+    <div class="col done"><h3>Built</h3><p>Reading a visit, pulling claims from the note and its sources, linking evidence, the checks marked as running in the list of error types, ranking flags by seriousness, a review screen, and a scoring tool with a baseline to compare against. It has been run on 5 starter visits so far.</p></div>
+    <div class="col doing"><h3>Next</h3><p id="inprogress"></p></div>
+    <div class="col next"><h3>After that</h3><p>A full test on 150 to 300 invented visits with planted errors, review by a clinical informatics specialist, and a public technical report that states its limits.</p></div>
+  </div>
+  <p class="lede" style="margin-top:30px;font-size:18px">Results will come only from the project's own testing. Any future work with real clinical information would need institutional approval, privacy controls, and clinical safety oversight first.</p>
+</div></section>
+
+<section class="band yellow" id="about"><div class="wrap duo">
+  <div class="stack" style="gap:18px">
+    <h2>Who is behind it</h2>
+    <p>Tracenote is led by Chinonso B. Maduabuchi. He is completing an M.S. in Applied Information Technology at Towson University, with graduate certificates in Health Information Technology and Information Systems Management. His coursework covered patient safety in electronic health records, information governance, and hospital IT.</p>
+    <p>His earlier analyst work was about reconciling reported figures against source records and tracing every discrepancy back to where it started. Tracenote applies the same habit to clinical notes: every statement traced to its source.</p>
+  </div>
+  <div class="sheet" id="take-part">
+    <div class="stack" style="gap:16px">
+      <h3 style="font-size:26px">Talk to the project</h3>
+      <p>If you evaluate, govern, or use AI documentation, your view of this approach would help. Nothing is for sale.</p>
+      <form id="contact" novalidate>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" autocomplete="name"></div>
+        <div class="field"><label for="c-org">Organization and role</label><input id="c-org" autocomplete="organization"></div>
+        <div class="field"><label for="c-interest">I would like to</label>
+          <select id="c-interest"><option>Give feedback on the approach</option><option>Review the error list or the test design</option><option>Hear when the technical report is posted</option><option>Discuss taking part in research</option></select></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="3"></textarea></div>
+        <p class="fine">Leave out any patient information.</p>
+        <div><button class="btn" type="submit">Write this as an email</button></div>
+        <p class="fine" id="c-out" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>Tracenote</b>
+  <p>A research project. Not a medical device, not used in patient care, and nothing for sale.</p>
+  <p>Every visit shown on this site is invented. No real patient information is used anywhere in the project.</p>
+</div></footer>
+
+<script>
+// Site settings. Leave a value empty to hide what depends on it.
+// reviewAppUrl: address of the hosted review screen (Streamlit), once it is deployed.
+const SITE = { contactEmail: "", reviewAppUrl: "" };
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+const DATA = /*__TRACENOTE_DATA__*/;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const mark = (t, a, b) => (a == null || b == null) ? esc(t) : esc(t.slice(0, a)) + "<mark>" + esc(t.slice(a, b)) + "</mark>" + esc(t.slice(b));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const list = (a) => a.length > 2 ? a.slice(0, -1).join(", ") + ", and " + a[a.length - 1] : a.join(" and ");
+const NAME = Object.fromEntries(DATA.taxonomy.map((t) => [t.code, t.name]));
+const RUNNING = Object.fromEntries(DATA.taxonomy.map((t) => [t.code, t.running]));
+const WHO = { clinician: "Clinician", patient: "Patient", other: "Family member" };
+const EXAMPLE = {
+  "ET-01": "The patient mentions a penicillin allergy. The note lists no allergies.",
+  "ET-02": "The patient confirms taking a blood thinner. The note's medication list leaves it out.",
+  "ET-03": "The clinician prescribes hydroxyzine. The note records hydralazine.",
+  "ET-04": "The clinician says 20 mg once daily. The note says 40 mg.",
+  "ET-05": "The note lists a medication or allergy that nobody mentioned and the record does not hold.",
+  "ET-06": "The clinician stops a medication. The note says to continue it.",
+  "ET-07": "The note names a diagnosis the visit does not support.",
+  "ET-08": "The patient denies chest pain. The note leaves that out, or records chest pain.",
+  "ET-09": "Blood pressure is read out as 148 over 92. The note records 128 over 82.",
+  "ET-10": "A father's heart attack is written up as the patient's own.",
+};
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = { enc: 0, ver: "seeded", flag: 0, decisions: {}, edits: {}, editing: false, busy: false };
+const noteKey = () => `${DATA.encounters[state.enc].id}|${state.ver}`;
+const current = () => { const e = DATA.encounters[state.enc]; return { e, n: state.edits[noteKey()] || e.notes[state.ver] }; };
+
+// The live checker: the prototype's own Python, run in this browser with Pyodide. Loaded on first use.
+let checker = null;
+const addScript = (src) => new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fail(new Error("could not load " + src)); document.head.appendChild(s); });
+function loadChecker() {
+  if (!checker) checker = (async () => {
+    await addScript(PYODIDE + "pyodide.js");
+    const py = await loadPyodide({ indexURL: PYODIDE });
+    await py.loadPackage("pydantic");
+    for (const [path, text] of Object.entries(DATA.sources)) {
+      const full = "/app/" + path;
+      py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+      py.FS.writeFile(full, text);
+    }
+    await py.runPythonAsync("import sys\nsys.path.insert(0, '/app')\nfrom tracenote import web");
+    return py;
+  })().catch((err) => { checker = null; throw err; });
+  return checker;
+}
+async function checkEdited(e, sections) {
+  const py = await loadChecker();
+  const note = { note_id: e.id + "-edited", encounter_id: e.id, is_synthetic: true, note_kind: "edited", note_source: "edited on the website", sections };
+  py.globals.set("tn_payload", JSON.stringify({ transcript: e.raw.transcript, record: e.raw.record, note }));
+  return JSON.parse(await py.runPythonAsync("web.check_json(tn_payload)"));
+}
+const bubble = (t, inner, hit) => `<div class="bubble ${t.speaker}${hit ? " hit" : ""}"${hit ? ' data-hit="1"' : ""}><small>${WHO[t.speaker]}</small>${inner}</div>`;
+
+// Draws the violet line from one highlighted phrase to another inside a positioned box.
+function trace(svg, box, from, to, animate) {
+  const path = svg.querySelector("path"), dots = svg.querySelectorAll("circle");
+  if (!from || !to) { svg.style.visibility = "hidden"; return; }
+  const b = box.getBoundingClientRect(), f = from.getBoundingClientRect(), t = to.getBoundingClientRect();
+  let x1, y1, x2, y2, d;
+  if (t.left > f.right + 24) {            // side by side
+    x1 = f.right - b.left; y1 = f.top - b.top; x2 = t.left - b.left; y2 = t.top - b.top;
+    const k = Math.max(40, (x2 - x1) * 0.5);
+    d = `M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`;
+  } else {                                 // stacked
+    x1 = f.left + f.width / 2 - b.left; y1 = f.bottom - b.top + 4; x2 = t.left + Math.min(t.width / 2, 60) - b.left; y2 = t.top - b.top - 4;
+    const k = Math.max(30, (y2 - y1) * 0.5);
+    d = `M${x1},${y1} C${x1},${y1 + k} ${x2},${y2 - k} ${x2},${y2}`;
+  }
+  path.setAttribute("d", d);
+  dots[0].setAttribute("cx", x1); dots[0].setAttribute("cy", y1); dots[1].setAttribute("cx", x2); dots[1].setAttribute("cy", y2);
+  svg.style.visibility = "visible";
+  const len = path.getTotalLength();
+  svg.classList.remove("draw");
+  path.style.strokeDasharray = len;
+  if (animate && !reduced) {
+    path.style.strokeDashoffset = len; path.getBoundingClientRect();
+    svg.classList.add("draw"); path.style.strokeDashoffset = 0;
+  } else { path.style.strokeDashoffset = 0; }
+}
+
+function renderHero() {
+  const e = DATA.encounters[0], n = e.notes.seeded, f = n.flags.find((x) => x.note && x.src && x.src.ref.startsWith("turn:")) ;
+  if (!f) { $("heroart").style.display = "none"; return; }
+  const sec = n.sections.find((s) => s.section_id === f.note.sec), turn = Number(f.src.ref.split(":")[1]);
+  $("heronote").innerHTML = `<div class="sec-name">${esc(cap(sec.section_name))}</div><div class="sec-text">${mark(sec.text, f.note.a, f.note.b)}</div>`;
+  $("herotalk").innerHTML = e.turns.filter((t) => Math.abs(t.turn_id - turn) <= 1).map((t) =>
+    bubble(t, t.turn_id === turn ? mark(t.text, f.src.a, f.src.b) : esc(t.text), false)).join("");
+}
+const drawHero = (animate) => trace($("herotrace"), $("heroart"), $("heronote").querySelector("mark"), $("herotalk").querySelector("mark"), animate);
+
+function drawBench(animate) {
+  const from = $("note").querySelector("mark"), to = $("evidence").querySelector("mark"), box = $("turns");
+  let visible = !!(from && to);
+  if (visible && box) { const r = to.getBoundingClientRect(), c = box.getBoundingClientRect(); visible = r.top >= c.top - 2 && r.bottom <= c.bottom + 2; }
+  trace($("benchtrace"), $("bench"), visible ? from : null, visible ? to : null, animate);
+}
+
+function renderControls() {
+  $("encs").innerHTML = DATA.encounters.map((e, i) =>
+    `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === state.enc}">${esc(cap(e.kind.replace("primary care ", "").replace(/^(follow-up|acute visit), /, "")))}</button>`).join("");
+  $("vers").innerHTML = [["seeded", "With planted errors"], ["reference", "Clean version"]].map(([k, label]) =>
+    `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === state.ver}">${label}</button>`).join("");
+}
+
+function renderDemo(animate) {
+  const { e, n } = current(), f = n.flags[state.flag];
+  $("flagtitle").textContent = n.flags.length === 1 ? "1 flag" : `${n.flags.length} flags, most serious first`;
+  $("flags").innerHTML = n.flags.length ? n.flags.map((x, i) =>
+    `<button type="button" class="flag" data-i="${i}" aria-pressed="${i === state.flag}"><span><span class="pill p-${x.priority}">${x.priority} priority</span></span><span>${esc(x.reason)}</span><span class="kind">${cap(x.type)}: ${esc(NAME[x.error].toLowerCase())}</span></button>`).join("")
+    : `<p class="empty">No flags from the checks that ran. That is not the same as a verified note.</p>`;
+
+  $("notetab").textContent = n.edited ? "AI draft note, with your changes" : "AI draft note";
+  $("notetab").className = n.edited ? "tab edited-tag" : "tab";
+  $("editbar").innerHTML = state.editing
+    ? `<button type="button" class="go" data-act="check"${state.busy ? " disabled" : ""}>${state.busy ? "Checking" : "Check my changes"}</button><button type="button" data-act="cancel"${state.busy ? " disabled" : ""}>Cancel</button>`
+    : `<button type="button" data-act="edit">Change this note and re-check it</button>${n.edited ? '<button type="button" data-act="reset">Back to the original</button>' : ""}`;
+  if (state.editing) {
+    if (!$("note").querySelector("textarea")) {
+      $("note").innerHTML = `<div class="editor">` + n.sections.map((s) =>
+        `<label for="ed-${s.section_id}">${esc(cap(s.section_name))}</label><textarea id="ed-${s.section_id}" data-sec="${s.section_id}" rows="${Math.max(2, Math.ceil(s.text.length / 42))}">${esc(s.text)}</textarea>`).join("") +
+        `</div><p class="fine" style="margin-top:10px">Try changing a dose, deleting an allergy, or adding a medication nobody mentioned. Use invented details only, never a real patient's. Nothing you type leaves your browser.</p>`;
+    }
+  } else $("note").innerHTML = n.sections.map((s) => {
+    const hit = f && f.note && f.note.sec === s.section_id;
+    return `<div class="sec-name">${esc(cap(s.section_name))}</div><div class="sec-text">${hit ? mark(s.text, f.note.a, f.note.b) : (esc(s.text) || "<span class='fine'>(nothing written)</span>")}</div>`;
+  }).join("") + (f && !f.note ? `<p class="hand" style="margin-top:12px">left out of the note, so nothing to highlight here</p>` : "");
+
+  const fromRecord = f && f.src && f.src.ref.startsWith("record:");
+  $("evtab").textContent = fromRecord ? "The patient record" : "The conversation";
+  let ev;
+  if (fromRecord) {
+    ev = `<p class="sec-text"><mark>${esc(f.src.text)}</mark></p>`;
+  } else {
+    const hitTurn = f && f.src ? Number(f.src.ref.split(":")[1]) : null;
+    ev = `<div class="turns" id="turns" tabindex="0" aria-label="The conversation">` + e.turns.map((t) =>
+      bubble(t, t.turn_id === hitTurn ? mark(t.text, f.src.a, f.src.b) : esc(t.text), t.turn_id === hitTurn)).join("") + `</div>`;
+  }
+  $("evidence").innerHTML = ev;
+  const box = $("turns"), hitEl = box && box.querySelector("[data-hit]");
+  if (box) { if (hitEl) box.scrollTop = Math.max(0, hitEl.offsetTop - box.offsetTop - 70); box.addEventListener("scroll", () => drawBench(false)); }
+
+  $("decidebox").style.display = f ? "grid" : "none";
+  if (f) {
+    const key = `${e.id}|${state.ver}|${f.id}`;
+    $("decide").innerHTML = [["Confirm error", "Yes, an error"], ["Dismiss", "No, dismiss"], ["Unsure", "Not sure"]].map(([d, label]) =>
+      `<button type="button" data-d="${d}" aria-pressed="${state.decisions[key] === d}">${label}</button>`).join("");
+    const mine = Object.keys(state.decisions).filter((k) => k.startsWith(`${e.id}|${state.ver}|`)).length;
+    $("tally").textContent = `${mine} of ${n.flags.length} reviewed. Your answers stay in this browser tab.`;
+  }
+
+  const key = $("planted");
+  if (n.edited) {
+    key.style.display = "grid";
+    key.innerHTML = `<h3>You changed this note</h3><p class="fine onink">These flags come from checking your version just now, in your browser. The list of planted errors applies only to the original.</p>`;
+  } else if (state.ver === "seeded" && n.planted.length) {
+    key.style.display = "grid";
+    key.innerHTML = `<h3>What we planted in this note</h3><ul>` + n.planted.map((p) =>
+      `<li><span><b>${esc(NAME[p.error])}</b></span><span>${p.now ? `"${esc(p.was)}" became "${esc(p.now)}"` : `"${esc(p.was)}" was removed`}</span><span>${p.caught ? '<span class="pill p-ok">Caught</span>' : (RUNNING[p.error] ? '<span class="pill p-Critical">Missed</span>' : '<span class="pill p-wait">Check not built yet</span>')}</span></li>`).join("") +
+      `</ul><p class="fine onink">We know where every planted error is, which is how the prototype gets scored.${DATA.not_checked.length ? ' An error marked "check not built yet" belongs to a check still in development.' : ""}</p>`;
+  } else if (state.ver === "seeded") {
+    key.style.display = "grid";
+    key.innerHTML = `<h3>Nothing was planted in this note</h3><p class="fine onink">About one test note in five is left clean, so we can count flags raised on a correct note.</p>`;
+  } else { key.style.display = "none"; }
+  requestAnimationFrame(() => drawBench(animate && !state.editing));
+}
+
+function renderStatic() {
+  const running = DATA.taxonomy.filter((t) => t.running).length;
+  $("statusline").textContent = `Research prototype, ${running} of ${DATA.taxonomy.length} checks running`;
+  const bar = $("unchecked");
+  bar.textContent = DATA.not_checked.length
+    ? `Still being built: this version runs the ${list(DATA.checked)} checks. The ${list(DATA.not_checked)} checks are in development, so those errors are not flagged yet.`
+    : "All ten checks are running in this version. They were written against these starter visits, so catching the planted errors here shows the checks work as designed. It is not a measure of accuracy.";
+  bar.className = DATA.not_checked.length ? "note-bar" : "note-bar ok";
+  $("inprogress").textContent = DATA.not_checked.length
+    ? `Finish the ${list(DATA.not_checked)} checks, and grow the test set from ${DATA.encounters.length} starter visits to 50.`
+    : `Grow the test set from ${DATA.encounters.length} starter visits to 50. Add a language-model judgment for diagnoses, which today rely on word matching, and sentence-level meaning matching for evidence.`;
+  $("taxonomy").innerHTML = DATA.taxonomy.map((t) =>
+    `<li class="${t.running ? "on" : ""}"><span class="mk" aria-hidden="true">${t.running ? "✓" : ""}</span><h3>${esc(t.name)}</h3><p class="ex">${EXAMPLE[t.code]}</p><div class="tags"><span class="pill p-${t.priority}">${t.priority} priority</span><span class="pill ${t.running ? "p-ok" : "p-wait"}">${t.running ? "Running" : "In development"}</span></div></li>`).join("");
+  $("buildline").textContent = `Prototype version ${DATA.version}, built ${DATA.built}. The checks run inside your browser, so nothing you type or click is sent anywhere.`;
+  if (SITE.reviewAppUrl) { $("fullapp").style.display = "block"; $("fullapp").innerHTML = `Reviewers working with the project can also open the <a href="${esc(SITE.reviewAppUrl)}" style="color:#fff">full review screen</a>, which saves each decision.`; }
+}
+
+$("encs").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; state.enc = Number(b.dataset.i); state.flag = 0; state.editing = false; $("editmsg").textContent = ""; renderControls(); renderDemo(true); });
+$("vers").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; state.ver = b.dataset.v; state.flag = 0; state.editing = false; $("editmsg").textContent = ""; renderControls(); renderDemo(true); });
+$("flags").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; state.flag = Number(b.dataset.i); renderDemo(true); });
+$("decide").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const { e, n } = current(), key = `${e.id}|${state.ver}|${n.flags[state.flag].id}`;
+  if (state.decisions[key] === b.dataset.d) delete state.decisions[key]; else state.decisions[key] = b.dataset.d;
+  renderDemo(false);
+});
+$("editbar").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button"); if (!b || state.busy) return;
+  const act = b.dataset.act, msg = $("editmsg"), { e, n } = current();
+  if (act === "edit") { state.editing = true; msg.textContent = ""; renderDemo(false); const first = $("note").querySelector("textarea"); if (first) first.focus(); return; }
+  if (act === "cancel") { state.editing = false; msg.textContent = ""; $("note").innerHTML = ""; renderDemo(false); return; }
+  if (act === "reset") { delete state.edits[noteKey()]; state.flag = 0; msg.textContent = ""; renderDemo(true); return; }
+  if (act === "check") {
+    const sections = n.sections.map((s) => ({ section_id: s.section_id, section_name: s.section_name, text: $("ed-" + s.section_id).value }));
+    state.busy = true; renderDemo(false);
+    msg.textContent = "Starting the checker in your browser. The first time takes a few seconds.";
+    try {
+      const result = await checkEdited(e, sections);
+      if (result.error) { msg.textContent = "The checker could not read that note: " + result.error; }
+      else {
+        Object.keys(state.decisions).filter((k) => k.startsWith(noteKey() + "|")).forEach((k) => delete state.decisions[k]);
+        state.edits[noteKey()] = Object.assign(result, { edited: true });
+        state.editing = false; state.flag = 0; $("note").innerHTML = "";
+        msg.textContent = result.flags.length ? "Checked your version. Its flags are on the left." : "Checked your version. No flags were raised.";
+      }
+    } catch (err) {
+      msg.textContent = "The live checker could not start here, because its engine failed to download. You can still explore the saved results.";
+    }
+    state.busy = false; renderDemo(true);
+  }
+});
+$("contact").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const out = $("c-out"), name = $("c-name").value.trim(), msg = $("c-msg").value.trim();
+  if (!name || !msg) { out.textContent = "Add your name and a message first."; return; }
+  if (!SITE.contactEmail) { out.textContent = "The project's contact address is being set up. Check back soon."; return; }
+  const href = `mailto:${SITE.contactEmail}?subject=${encodeURIComponent("Tracenote: " + $("c-interest").value)}&body=${encodeURIComponent(msg + "\n\n" + name + "\n" + $("c-org").value.trim())}`;
+  out.innerHTML = `Your email app should open with this message. If it does not, write to <a href="${esc(href)}">${esc(SITE.contactEmail)}</a>.`;
+  window.location.href = href;
+});
+let resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { drawHero(false); drawBench(false); }, 120); });
+
+renderStatic(); renderHero(); renderControls(); renderDemo(false);
+const boot = () => { drawHero(true); drawBench(false); };
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(boot, 150));
+</script>
+</body>
+</html>

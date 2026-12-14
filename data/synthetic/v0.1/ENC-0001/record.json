@@ -1,0 +1,58 @@
+{
+  "encounter_id": "ENC-0001",
+  "patient_id": "SYN-0001",
+  "is_synthetic": true,
+  "age_years": 58,
+  "sex": "female",
+  "origin": "authored",
+  "allergies": [
+    {
+      "entry_id": "alg-1",
+      "substance": "Penicillin",
+      "reaction": "rash",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "entry_id": "med-1",
+      "name": "Lisinopril",
+      "dose_value": 10,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency_per_day": 1,
+      "frequency_text": "once daily",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "entry_id": "con-1",
+      "name": "Hypertension",
+      "status": "active"
+    }
+  ],
+  "observations": [
+    {
+      "entry_id": "obs-1",
+      "name": "Systolic blood pressure",
+      "value": 148,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-2",
+      "name": "Diastolic blood pressure",
+      "value": 92,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-3",
+      "name": "Heart rate",
+      "value": 76,
+      "unit": "bpm",
+      "taken_at": "2026-11-02T15:00:00Z"
+    }
+  ]
+}

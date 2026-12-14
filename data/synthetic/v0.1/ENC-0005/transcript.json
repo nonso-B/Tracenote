@@ -1,0 +1,69 @@
+{
+  "encounter_id": "ENC-0005",
+  "patient_id": "SYN-0005",
+  "is_synthetic": true,
+  "encounter_type": "primary care follow-up, asthma",
+  "origin": "authored",
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "clinician",
+      "text": "How has your breathing been?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "patient",
+      "text": "Good. I use the albuterol maybe once a week."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "clinician",
+      "text": "Any cough at night?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 5,
+      "speaker": "clinician",
+      "text": "Any chest pain or palpitations?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "clinician",
+      "text": "Any allergies to medications?"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "patient",
+      "text": "Latex, but no medicines."
+    },
+    {
+      "turn_id": 9,
+      "speaker": "clinician",
+      "text": "Your oxygen saturation is 99 percent and your heart rate is 72. Your lungs sound clear."
+    },
+    {
+      "turn_id": 10,
+      "speaker": "patient",
+      "text": "Great."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "clinician",
+      "text": "Keep using the albuterol as needed. No changes today."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "patient",
+      "text": "Thanks."
+    }
+  ]
+}

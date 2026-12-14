@@ -1,0 +1,48 @@
+{
+  "encounter_id": "ENC-0005",
+  "patient_id": "SYN-0005",
+  "is_synthetic": true,
+  "age_years": 34,
+  "sex": "female",
+  "origin": "authored",
+  "allergies": [
+    {
+      "entry_id": "alg-1",
+      "substance": "Latex",
+      "reaction": "rash",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "entry_id": "med-1",
+      "name": "Albuterol",
+      "route": "inhaled",
+      "frequency_text": "as needed",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "entry_id": "con-1",
+      "name": "Asthma",
+      "status": "active"
+    }
+  ],
+  "observations": [
+    {
+      "entry_id": "obs-1",
+      "name": "Oxygen saturation",
+      "value": 99,
+      "unit": "%",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-2",
+      "name": "Heart rate",
+      "value": 72,
+      "unit": "bpm",
+      "taken_at": "2026-11-02T15:00:00Z"
+    }
+  ]
+}

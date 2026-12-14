@@ -1,0 +1,66 @@
+{
+  "encounter_id": "ENC-0004",
+  "patient_id": "SYN-0004",
+  "is_synthetic": true,
+  "age_years": 71,
+  "sex": "female",
+  "origin": "authored",
+  "allergies": [],
+  "medications": [
+    {
+      "entry_id": "med-1",
+      "name": "Apixaban",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency_per_day": 2,
+      "frequency_text": "twice daily",
+      "status": "active"
+    },
+    {
+      "entry_id": "med-2",
+      "name": "Levothyroxine",
+      "dose_value": 50,
+      "dose_unit": "mcg",
+      "route": "oral",
+      "frequency_per_day": 1,
+      "frequency_text": "once daily",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "entry_id": "con-1",
+      "name": "Atrial fibrillation",
+      "status": "active"
+    },
+    {
+      "entry_id": "con-2",
+      "name": "Hypothyroidism",
+      "status": "active"
+    }
+  ],
+  "observations": [
+    {
+      "entry_id": "obs-1",
+      "name": "Systolic blood pressure",
+      "value": 118,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-2",
+      "name": "Diastolic blood pressure",
+      "value": 74,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-3",
+      "name": "Heart rate",
+      "value": 68,
+      "unit": "bpm",
+      "taken_at": "2026-11-02T15:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Tracenote thresholds and settings (T3 Section 6).
+# Initial values. Calibrate on the development set only, then freeze before
+# the held-out evaluation. Bump config_version on every change.
+config_version = "0.1.0"
+
+[link]
+strong_threshold = 0.60      # link score at or above this is Strong
+weak_threshold = 0.35        # at or above this and below strong is Weak; below is None
+candidates_kept = 3
+subject_weight = 0.60        # weight of an exact match on the normalized subject
+overlap_weight = 0.40        # weight of word overlap between the two sentences
+
+[detect]
+dose_tolerance = 0.0         # any difference after normalization is flagged
+measurement_tolerance = 0.0
+
+[language_model]
+adapter = "none"             # "none" runs rule-based checks only
+model_version = ""
+temperature = 0
+
+[baseline]
+overlap_cutoff = 0.50        # sentence flagged when content-word overlap with sources is below this

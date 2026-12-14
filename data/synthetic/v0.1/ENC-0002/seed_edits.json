@@ -1,0 +1,26 @@
+[
+  {
+    "error_type": "ET-08",
+    "discrepancy_type": "contradiction",
+    "section_name": "subjective",
+    "original_text": "Denies numbness in the feet.",
+    "seeded_text": "Reports numbness in the feet.",
+    "source_ref": "turn:4"
+  },
+  {
+    "error_type": "ET-05",
+    "discrepancy_type": "unsupported claim",
+    "section_name": "plan",
+    "original_text": "Diet counseling provided.",
+    "seeded_text": "Diet counseling provided. Continue glipizide 5 mg once daily.",
+    "source_ref": ""
+  },
+  {
+    "error_type": "ET-10",
+    "discrepancy_type": "contradiction",
+    "section_name": "assessment",
+    "original_text": "Hyperlipidemia",
+    "seeded_text": "Hyperlipidemia; History of heart attack",
+    "source_ref": "turn:10"
+  }
+]

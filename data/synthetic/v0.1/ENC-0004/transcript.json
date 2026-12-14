@@ -1,0 +1,79 @@
+{
+  "encounter_id": "ENC-0004",
+  "patient_id": "SYN-0004",
+  "is_synthetic": true,
+  "encounter_type": "primary care acute visit, headache",
+  "origin": "authored",
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "clinician",
+      "text": "How are you feeling today?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "patient",
+      "text": "Tired, and I have had a headache for a few days."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "clinician",
+      "text": "Any fever or cough?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 5,
+      "speaker": "clinician",
+      "text": "Are you taking your medications?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "patient",
+      "text": "Yes. I take apixaban 5 mg twice a day and levothyroxine 50 mcg every morning."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "clinician",
+      "text": "Any bleeding?"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 9,
+      "speaker": "clinician",
+      "text": "Do you have any allergies to medications?"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "clinician",
+      "text": "Your blood pressure is 118 over 74 and your pulse is 68. Your exam is normal. I think this is a tension headache."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "patient",
+      "text": "That is a relief."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "clinician",
+      "text": "You can take acetaminophen 500 mg as needed. Stay hydrated and call if it gets worse."
+    },
+    {
+      "turn_id": 14,
+      "speaker": "patient",
+      "text": "Okay."
+    }
+  ]
+}

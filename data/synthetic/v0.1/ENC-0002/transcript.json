@@ -1,0 +1,89 @@
+{
+  "encounter_id": "ENC-0002",
+  "patient_id": "SYN-0002",
+  "is_synthetic": true,
+  "encounter_type": "primary care follow-up, diabetes",
+  "origin": "authored",
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "clinician",
+      "text": "Thanks for coming in. How is the diabetes going?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "patient",
+      "text": "Okay, I think. I take the metformin 500 mg twice a day with meals."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "clinician",
+      "text": "Good. Any numbness in your feet?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 5,
+      "speaker": "clinician",
+      "text": "Any blurred vision?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "patient",
+      "text": "No, my eyesight has been fine."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "clinician",
+      "text": "Do you have any allergies to medications?"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "patient",
+      "text": "No, none that I know of."
+    },
+    {
+      "turn_id": 9,
+      "speaker": "clinician",
+      "text": "Any family history I should know about?"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "patient",
+      "text": "My father had a heart attack at 60, and my mother has diabetes."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "clinician",
+      "text": "Your A1c came back at 8.2, which is above goal. Your blood pressure is 126 over 78 and your weight is 204 pounds."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "patient",
+      "text": "That is higher than last time."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "clinician",
+      "text": "Yes. We will keep the metformin the same for now and work on diet. Your cholesterol is also up, so I am starting atorvastatin 20 mg at bedtime."
+    },
+    {
+      "turn_id": 14,
+      "speaker": "patient",
+      "text": "Okay, I can do that."
+    },
+    {
+      "turn_id": 15,
+      "speaker": "clinician",
+      "text": "We will repeat the A1c in three months."
+    },
+    {
+      "turn_id": 16,
+      "speaker": "patient",
+      "text": "Sounds good."
+    }
+  ]
+}

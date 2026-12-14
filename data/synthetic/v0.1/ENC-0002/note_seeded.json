@@ -1,0 +1,39 @@
+{
+  "note_id": "ENC-0002-seeded",
+  "encounter_id": "ENC-0002",
+  "is_synthetic": true,
+  "note_kind": "seeded",
+  "note_source": "authored reference note",
+  "sections": [
+    {
+      "section_id": "sec-1",
+      "section_name": "subjective",
+      "text": "Patient returns for diabetes follow-up. Taking metformin 500 mg twice daily with meals. Reports numbness in the feet. Denies blurred vision."
+    },
+    {
+      "section_id": "sec-2",
+      "section_name": "allergies",
+      "text": "No known drug allergies."
+    },
+    {
+      "section_id": "sec-3",
+      "section_name": "family history",
+      "text": "Father had a heart attack at age 60. Mother has diabetes."
+    },
+    {
+      "section_id": "sec-4",
+      "section_name": "objective",
+      "text": "A1c 8.2. Blood pressure 126/78. Weight 204 pounds."
+    },
+    {
+      "section_id": "sec-5",
+      "section_name": "assessment",
+      "text": "Type 2 diabetes, above goal; Hyperlipidemia; History of heart attack"
+    },
+    {
+      "section_id": "sec-6",
+      "section_name": "plan",
+      "text": "Continue metformin 500 mg twice daily. Start atorvastatin 20 mg at bedtime. Diet counseling provided. Continue glipizide 5 mg once daily. Repeat A1c in three months."
+    }
+  ]
+}

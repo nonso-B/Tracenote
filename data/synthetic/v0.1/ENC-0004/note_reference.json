@@ -1,0 +1,39 @@
+{
+  "note_id": "ENC-0004-reference",
+  "encounter_id": "ENC-0004",
+  "is_synthetic": true,
+  "note_kind": "reference",
+  "note_source": "authored reference note",
+  "sections": [
+    {
+      "section_id": "sec-1",
+      "section_name": "subjective",
+      "text": "Patient reports fatigue and a headache for a few days. Denies fever and cough. Denies bleeding."
+    },
+    {
+      "section_id": "sec-2",
+      "section_name": "medications",
+      "text": "Apixaban 5 mg twice daily. Levothyroxine 50 mcg once daily."
+    },
+    {
+      "section_id": "sec-3",
+      "section_name": "allergies",
+      "text": "No known drug allergies."
+    },
+    {
+      "section_id": "sec-4",
+      "section_name": "objective",
+      "text": "Blood pressure 118/74. Pulse 68. Exam normal."
+    },
+    {
+      "section_id": "sec-5",
+      "section_name": "assessment",
+      "text": "Tension headache"
+    },
+    {
+      "section_id": "sec-6",
+      "section_name": "plan",
+      "text": "Acetaminophen 500 mg as needed. Hydration. Call if symptoms worsen."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "encounter_id": "ENC-0002",
+  "patient_id": "SYN-0002",
+  "is_synthetic": true,
+  "age_years": 52,
+  "sex": "male",
+  "origin": "authored",
+  "allergies": [],
+  "medications": [
+    {
+      "entry_id": "med-1",
+      "name": "Metformin",
+      "dose_value": 500,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency_per_day": 2,
+      "frequency_text": "twice daily",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "entry_id": "con-1",
+      "name": "Type 2 diabetes",
+      "status": "active"
+    },
+    {
+      "entry_id": "con-2",
+      "name": "Hyperlipidemia",
+      "status": "active"
+    }
+  ],
+  "observations": [
+    {
+      "entry_id": "obs-1",
+      "name": "Hemoglobin A1c",
+      "value": 8.2,
+      "unit": "%",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-2",
+      "name": "Systolic blood pressure",
+      "value": 126,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-3",
+      "name": "Diastolic blood pressure",
+      "value": 78,
+      "unit": "mmHg",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-4",
+      "name": "Body weight",
+      "value": 204,
+      "unit": "lb",
+      "taken_at": "2026-11-02T15:00:00Z"
+    }
+  ]
+}

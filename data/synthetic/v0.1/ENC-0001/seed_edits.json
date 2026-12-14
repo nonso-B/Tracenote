@@ -1,0 +1,26 @@
+[
+  {
+    "error_type": "ET-09",
+    "discrepancy_type": "altered value",
+    "section_name": "objective",
+    "original_text": "Blood pressure 148/92",
+    "seeded_text": "Blood pressure 128/82",
+    "source_ref": "turn:11"
+  },
+  {
+    "error_type": "ET-04",
+    "discrepancy_type": "altered value",
+    "section_name": "plan",
+    "original_text": "to 20 mg once daily",
+    "seeded_text": "to 40 mg once daily",
+    "source_ref": "turn:13"
+  },
+  {
+    "error_type": "ET-01",
+    "discrepancy_type": "omission",
+    "section_name": "allergies",
+    "original_text": "Penicillin (rash).",
+    "seeded_text": "No known drug allergies.",
+    "source_ref": "turn:10"
+  }
+]

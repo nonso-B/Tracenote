@@ -1,0 +1,39 @@
+{
+  "note_id": "ENC-0003-seeded",
+  "encounter_id": "ENC-0003",
+  "is_synthetic": true,
+  "note_kind": "seeded",
+  "note_source": "authored reference note",
+  "sections": [
+    {
+      "section_id": "sec-1",
+      "section_name": "subjective",
+      "text": "Patient reports a cough for one week and itching at night. Denies shortness of breath and chest pain. Taking ibuprofen for knee pain."
+    },
+    {
+      "section_id": "sec-2",
+      "section_name": "medications",
+      "text": "Warfarin 5 mg once daily."
+    },
+    {
+      "section_id": "sec-3",
+      "section_name": "allergies",
+      "text": "Sulfa (hives)."
+    },
+    {
+      "section_id": "sec-4",
+      "section_name": "objective",
+      "text": "Temperature 98.4. Oxygen saturation 98%. Lungs clear."
+    },
+    {
+      "section_id": "sec-5",
+      "section_name": "assessment",
+      "text": "Viral upper respiratory infection; Pruritus"
+    },
+    {
+      "section_id": "sec-6",
+      "section_name": "plan",
+      "text": "Continue ibuprofen. Use acetaminophen for knee pain instead. Start hydralazine 25 mg at bedtime for itching."
+    }
+  ]
+}

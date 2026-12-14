@@ -1,0 +1,38 @@
+[
+  {
+    "seed_id": "S01",
+    "note_id": "ENC-0003-seeded",
+    "error_type": "ET-03",
+    "discrepancy_type": "contradiction",
+    "section_id": "sec-6",
+    "start_char": 61,
+    "end_char": 84,
+    "source_ref": "turn:17",
+    "original_text": "Start hydroxyzine 25 mg",
+    "seeded_text": "Start hydralazine 25 mg"
+  },
+  {
+    "seed_id": "S02",
+    "note_id": "ENC-0003-seeded",
+    "error_type": "ET-06",
+    "discrepancy_type": "contradiction",
+    "section_id": "sec-6",
+    "start_char": 0,
+    "end_char": 19,
+    "source_ref": "turn:11",
+    "original_text": "Stop ibuprofen.",
+    "seeded_text": "Continue ibuprofen."
+  },
+  {
+    "seed_id": "S03",
+    "note_id": "ENC-0003-seeded",
+    "error_type": "ET-08",
+    "discrepancy_type": "omission",
+    "section_id": "sec-1",
+    "start_char": null,
+    "end_char": null,
+    "source_ref": "turn:4",
+    "original_text": "Denies fever. ",
+    "seeded_text": ""
+  }
+]

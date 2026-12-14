@@ -1,0 +1,18 @@
+[
+  {
+    "error_type": "ET-02",
+    "discrepancy_type": "omission",
+    "section_name": "medications",
+    "original_text": "Apixaban 5 mg twice daily. ",
+    "seeded_text": "",
+    "source_ref": "turn:6"
+  },
+  {
+    "error_type": "ET-07",
+    "discrepancy_type": "unsupported claim",
+    "section_name": "assessment",
+    "original_text": "Tension headache",
+    "seeded_text": "Migraine with aura",
+    "source_ref": ""
+  }
+]

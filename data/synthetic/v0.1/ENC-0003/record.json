@@ -1,0 +1,56 @@
+{
+  "encounter_id": "ENC-0003",
+  "patient_id": "SYN-0003",
+  "is_synthetic": true,
+  "age_years": 67,
+  "sex": "male",
+  "origin": "authored",
+  "allergies": [
+    {
+      "entry_id": "alg-1",
+      "substance": "Sulfa",
+      "reaction": "hives",
+      "status": "active"
+    }
+  ],
+  "medications": [
+    {
+      "entry_id": "med-1",
+      "name": "Warfarin",
+      "dose_value": 5,
+      "dose_unit": "mg",
+      "route": "oral",
+      "frequency_per_day": 1,
+      "frequency_text": "once daily",
+      "status": "active"
+    }
+  ],
+  "conditions": [
+    {
+      "entry_id": "con-1",
+      "name": "Atrial fibrillation",
+      "status": "active"
+    },
+    {
+      "entry_id": "con-2",
+      "name": "Knee osteoarthritis",
+      "status": "active"
+    }
+  ],
+  "observations": [
+    {
+      "entry_id": "obs-1",
+      "name": "Body temperature",
+      "value": 98.4,
+      "unit": "F",
+      "taken_at": "2026-11-02T15:00:00Z"
+    },
+    {
+      "entry_id": "obs-2",
+      "name": "Oxygen saturation",
+      "value": 98,
+      "unit": "%",
+      "taken_at": "2026-11-02T15:00:00Z"
+    }
+  ]
+}

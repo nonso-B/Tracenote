@@ -1,0 +1,26 @@
+[
+  {
+    "error_type": "ET-03",
+    "discrepancy_type": "contradiction",
+    "section_name": "plan",
+    "original_text": "Start hydroxyzine 25 mg",
+    "seeded_text": "Start hydralazine 25 mg",
+    "source_ref": "turn:17"
+  },
+  {
+    "error_type": "ET-06",
+    "discrepancy_type": "contradiction",
+    "section_name": "plan",
+    "original_text": "Stop ibuprofen.",
+    "seeded_text": "Continue ibuprofen.",
+    "source_ref": "turn:11"
+  },
+  {
+    "error_type": "ET-08",
+    "discrepancy_type": "omission",
+    "section_name": "subjective",
+    "original_text": "Denies fever. ",
+    "seeded_text": "",
+    "source_ref": "turn:4"
+  }
+]

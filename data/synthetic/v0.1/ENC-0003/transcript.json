@@ -1,0 +1,99 @@
+{
+  "encounter_id": "ENC-0003",
+  "patient_id": "SYN-0003",
+  "is_synthetic": true,
+  "encounter_type": "primary care acute visit, cough and itching",
+  "origin": "authored",
+  "turns": [
+    {
+      "turn_id": 1,
+      "speaker": "clinician",
+      "text": "What brings you in today?"
+    },
+    {
+      "turn_id": 2,
+      "speaker": "patient",
+      "text": "I have had a cough for about a week, and my skin has been itching at night."
+    },
+    {
+      "turn_id": 3,
+      "speaker": "clinician",
+      "text": "Any fever?"
+    },
+    {
+      "turn_id": 4,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 5,
+      "speaker": "clinician",
+      "text": "Any shortness of breath or chest pain?"
+    },
+    {
+      "turn_id": 6,
+      "speaker": "patient",
+      "text": "No."
+    },
+    {
+      "turn_id": 7,
+      "speaker": "clinician",
+      "text": "Are you still taking the warfarin?"
+    },
+    {
+      "turn_id": 8,
+      "speaker": "patient",
+      "text": "Yes, warfarin 5 mg every day."
+    },
+    {
+      "turn_id": 9,
+      "speaker": "clinician",
+      "text": "Anything else you take?"
+    },
+    {
+      "turn_id": 10,
+      "speaker": "patient",
+      "text": "I have been taking ibuprofen for my knee."
+    },
+    {
+      "turn_id": 11,
+      "speaker": "clinician",
+      "text": "I want you to stop the ibuprofen. It raises your bleeding risk with warfarin. Use acetaminophen instead."
+    },
+    {
+      "turn_id": 12,
+      "speaker": "patient",
+      "text": "Okay."
+    },
+    {
+      "turn_id": 13,
+      "speaker": "clinician",
+      "text": "Any allergies to medications?"
+    },
+    {
+      "turn_id": 14,
+      "speaker": "patient",
+      "text": "Sulfa. It gives me hives."
+    },
+    {
+      "turn_id": 15,
+      "speaker": "clinician",
+      "text": "Your temperature is 98.4 and your oxygen saturation is 98 percent. Your lungs are clear. This looks like a viral upper respiratory infection."
+    },
+    {
+      "turn_id": 16,
+      "speaker": "patient",
+      "text": "What about the itching?"
+    },
+    {
+      "turn_id": 17,
+      "speaker": "clinician",
+      "text": "I am prescribing hydroxyzine 25 mg at bedtime for the itching."
+    },
+    {
+      "turn_id": 18,
+      "speaker": "patient",
+      "text": "Thank you."
+    }
+  ]
+}

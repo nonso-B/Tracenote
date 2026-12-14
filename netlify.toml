@@ -1,0 +1,4 @@
+# Netlify serves the project website straight from the site/ folder.
+# site/index.html is committed, so there is no build step.
+[build]
+  publish = "site"
